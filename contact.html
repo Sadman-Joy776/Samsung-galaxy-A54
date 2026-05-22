@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Galaxy A54 5G</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .map-placeholder {
+      width: 100%;
+      height: 300px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #5a4a70;
+      margin-top: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(255,45,120,0.05), transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(168,85,247,0.05), transparent 50%);
+      animation: mapPulse 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes mapPulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    .map-placeholder span { position: relative; z-index: 1; }
+
+    .success-message {
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      color: #86efac;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      display: none;
+      animation: fadeInUp 0.5s forwards;
+    }
+
+    .success-message.show { display: block; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">Galaxy A54</a>
+    <button class="mobile-toggle">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Get in Touch</h1>
+    <p>Have questions about the Galaxy A54 5G? We're here to help.</p>
+  </section>
+
+  <section class="section">
+    <div class="contact-wrapper">
+      <form class="contact-form" id="contactForm">
+        <div class="success-message" id="successMsg">✓ Message sent! We'll get back to you within 24 hours.</div>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Subject">
+        <textarea placeholder="Tell us about your inquiry..." required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="ci-icon">📧</div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value">support@galaxya54.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Location</div>
+            <div class="ci-value">Suwon, South Korea</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">💬</div>
+          <div>
+            <div class="ci-label">Social</div>
+            <div class="ci-value">@SamsungMobile</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">⏰</div>
+          <div>
+            <div class="ci-label">Response Time</div>
+            <div class="ci-value">Usually within 24 hours</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-placeholder">
+      <span>📍 Samsung HQ, Suwon, South Korea</span>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Samsung Galaxy A54 5G — Animated Showcase
+  </footer>
+
+  <canvas id="particles"></canvas>
+  <div class="floating-shapes" id="shapes"></div>
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const msg = document.getElementById('successMsg');
+      msg.classList.add('show');
+      this.reset();
+      setTimeout(() => msg.classList.remove('show'), 4000);
+    });
+  </script>
+</body>
+</html>

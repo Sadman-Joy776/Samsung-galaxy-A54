@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Milky Way — Galaxy A54 5G</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .detail-hero { min-height:50vh; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:6rem 2rem 3rem; }
+    .detail-hero .icon { font-size:5rem; margin-bottom:1rem; filter:drop-shadow(0 8px 24px rgba(0,0,0,0.15)); }
+    .detail-hero h1 { font-size:2.8rem; margin-bottom:0.5rem; }
+    .detail-hero .sub { font-size:1.05rem; max-width:500px; }
+    .detail-body { max-width:800px; margin:0 auto 4rem; padding:0 2rem; }
+    .detail-body .specs { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin:2rem 0; }
+    .detail-body .spec-item { background:rgba(255,255,255,0.5); border:1px solid rgba(168,85,247,0.08); border-radius:16px; padding:1.25rem; text-align:center; }
+    .detail-body .spec-item .val { font-size:1.3rem; font-weight:700; color:#1a1a2e; }
+    .detail-body .spec-item .lbl { font-size:0.8rem; color:#5a4a70; margin-top:0.25rem; }
+    .detail-body .desc { color:#5a4a70; line-height:1.8; font-size:1rem; }
+    .back-link { display:inline-flex; align-items:center; gap:0.5rem; color:#ff2d78; text-decoration:none; font-weight:500; margin-bottom:2rem; transition:gap 0.3s; }
+    .back-link:hover { gap:0.75rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="../index.html" class="logo">Galaxy A54</a>
+    <button class="mobile-toggle">☰</button>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../services.html">Services</a></li>
+      <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <section class="detail-hero" style="background:linear-gradient(135deg,#1a0a2e,#2d1b4e);">
+    <span class="icon">🌌</span>
+    <h1 style="color:#fff;">Milky Way</h1>
+    <p class="sub" style="color:#bbaadd;">Pro mode — 30s long exposure captures the night sky with stunning clarity.</p>
+  </section>
+  <div class="detail-body">
+    <a href="../portfolio.html" class="back-link">← Back to Gallery</a>
+    <div class="specs">
+      <div class="spec-item"><div class="val">50 MP</div><div class="lbl">Resolution</div></div>
+      <div class="spec-item"><div class="val">f/1.8</div><div class="lbl">Aperture</div></div>
+      <div class="spec-item"><div class="val">30s</div><div class="lbl">Exposure</div></div>
+      <div class="spec-item"><div class="val">ISO 1600</div><div class="lbl">ISO</div></div>
+      <div class="spec-item"><div class="val">Pro Mode</div><div class="lbl">Scene</div></div>
+      <div class="spec-item"><div class="val">Tripod</div><div class="lbl">Accessory</div></div>
+    </div>
+    <p class="desc">Using Pro mode with a tripod, the Galaxy A54 can capture impressive astrophotography shots. The 30-second exposure lets the sensor gather enough light to reveal stars and even the Milky Way band. Manual focus set to infinity ensures sharp stars, while the OIS locks the sensor steady during the long exposure. Post-processing in the Gallery app lets you further enhance contrast and reduce light pollution for stunning celestial results.</p>
+  </div>
+  <footer>&copy; 2026 Samsung Galaxy A54 5G — Animated Showcase</footer>
+  <canvas id="particles"></canvas>
+  <div class="floating-shapes" id="shapes"></div>
+  <script src="../script.js"></script>
+</body>
+</html>

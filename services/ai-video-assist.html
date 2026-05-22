@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Video Assist — Galaxy A54 5G</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .detail-hero { min-height:50vh; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:6rem 2rem 3rem; }
+    .detail-hero .icon { font-size:5rem; margin-bottom:1rem; }
+    .detail-hero h1 { font-size:2.8rem; color:#1a1a2e; margin-bottom:0.5rem; }
+    .detail-hero .sub { color:#5a4a70; font-size:1.05rem; max-width:500px; }
+    .detail-body { max-width:800px; margin:0 auto 4rem; padding:0 2rem; }
+    .detail-body .feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin:2rem 0; }
+    .detail-body .feature-item { background:rgba(255,255,255,0.5); border:1px solid rgba(168,85,247,0.08); border-radius:16px; padding:1.25rem; text-align:center; }
+    .detail-body .feature-item .val { font-size:1.3rem; font-weight:700; color:#1a1a2e; }
+    .detail-body .feature-item .lbl { font-size:0.8rem; color:#5a4a70; margin-top:0.25rem; }
+    .detail-body .desc { color:#5a4a70; line-height:1.8; font-size:1rem; }
+    .back-link { display:inline-flex; align-items:center; gap:0.5rem; color:#ff2d78; text-decoration:none; font-weight:500; margin-bottom:2rem; transition:gap 0.3s; }
+    .back-link:hover { gap:0.75rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="../index.html" class="logo">Galaxy A54</a>
+    <button class="mobile-toggle">☰</button>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../services.html" class="active">Services</a></li>
+      <li><a href="../portfolio.html">Portfolio</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <section class="detail-hero" style="background:linear-gradient(135deg,#1a1a2e,#2d1b4e);">
+    <span class="icon">🎥</span>
+    <h1 style="color:#fff;">AI Video Assist</h1>
+    <p class="sub" style="color:#bbaadd;">Cinematic video tools powered by AI.</p>
+  </section>
+  <div class="detail-body">
+    <a href="../services.html" class="back-link">← Back to Services</a>
+    <div class="feature-grid">
+      <div class="feature-item"><div class="val">Instant Slo-Mo</div><div class="lbl">AI Frame Gen</div></div>
+      <div class="feature-item"><div class="val">Upscale</div><div class="lbl">Old Videos</div></div>
+      <div class="feature-item"><div class="val">Stabilize</div><div class="lbl">Smooth Footage</div></div>
+      <div class="feature-item"><div class="val">HDR</div><div class="lbl">Auto Enhance</div></div>
+    </div>
+    <p class="desc">AI Video Assist on the Galaxy A54 brings professional video editing capabilities to your fingertips. Instant Slo-Mo uses AI frame generation to create smooth slow-motion from any video, even if it wasn't shot in high frame rate. The upscaling tool enhances old or low-resolution videos using AI to add detail and clarity. Intelligent stabilization analyzes camera movement frame-by-frame to produce steady, cinematic footage. HDR auto-enhancement adjusts color and contrast for vibrant results.</p>
+  </div>
+  <footer>&copy; 2026 Samsung Galaxy A54 5G — Animated Showcase</footer>
+  <canvas id="particles"></canvas>
+  <div class="floating-shapes" id="shapes"></div>
+  <script src="../script.js"></script>
+</body>
+</html>

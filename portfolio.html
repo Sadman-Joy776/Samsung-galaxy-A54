@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Galaxy A54 5G</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .gallery-hero {
+      text-align: center;
+      padding: 6rem 2rem 3rem;
+      position: relative;
+    }
+    .gallery-hero h1 {
+      font-size: 3rem;
+      background: linear-gradient(135deg, #ff2d78, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .gallery-hero p {
+      color: #5a4a70;
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ---- Filter pills ---- */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 2rem 0 3rem;
+    }
+    .filter-btn {
+      background: rgba(168, 85, 247, 0.08);
+      border: 1px solid rgba(168, 85, 247, 0.12);
+      color: #5a4a70;
+      padding: 0.55rem 1.5rem;
+      border-radius: 100px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+    .filter-btn:hover {
+      background: rgba(168, 85, 247, 0.15);
+      border-color: rgba(168, 85, 247, 0.25);
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #ff2d78, #a855f7);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+    }
+
+    /* ---- Gallery grid ---- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .gallery-item {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(168, 85, 247, 0.08);
+      transition: all 0.4s;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.5s forwards;
+    }
+    .gallery-item:nth-child(1) { animation-delay: 0.05s; }
+    .gallery-item:nth-child(2) { animation-delay: 0.1s; }
+    .gallery-item:nth-child(3) { animation-delay: 0.15s; }
+    .gallery-item:nth-child(4) { animation-delay: 0.2s; }
+    .gallery-item:nth-child(5) { animation-delay: 0.25s; }
+    .gallery-item:nth-child(6) { animation-delay: 0.3s; }
+    .gallery-item:nth-child(7) { animation-delay: 0.35s; }
+    .gallery-item:nth-child(8) { animation-delay: 0.4s; }
+    .gallery-item:nth-child(9) { animation-delay: 0.45s; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(168, 85, 247, 0.12);
+      border-color: rgba(168, 85, 247, 0.2);
+    }
+    .gallery-item.hidden {
+      display: none;
+    }
+
+    .gallery-item .thumb-wrap {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-item .thumb-wrap .icon {
+      font-size: 4rem;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+    }
+    .gallery-item .thumb-wrap .bg-glow {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      opacity: 0.25;
+      filter: blur(30px);
+    }
+    .gallery-item .body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+    .gallery-item .body h3 {
+      font-size: 1.05rem;
+      color: #1a1a2e;
+      margin-bottom: 0.25rem;
+    }
+    .gallery-item .body p {
+      font-size: 0.85rem;
+      color: #5a4a70;
+      line-height: 1.5;
+    }
+    .gallery-item .badge {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 0.5rem;
+    }
+    .badge-daylight { background: rgba(255, 200, 50, 0.15); color: #b8860b; }
+    .badge-night { background: rgba(50, 100, 255, 0.12); color: #3366cc; }
+    .badge-portrait { background: rgba(255, 45, 120, 0.1); color: #cc2266; }
+    .badge-macro { background: rgba(0, 200, 150, 0.12); color: #008866; }
+
+    /* ---- Reviews ---- */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .review-card {
+      background: rgba(255,255,255,0.5);
+      border: 1px solid rgba(168, 85, 247, 0.08);
+      border-radius: 20px;
+      padding: 1.5rem 1.75rem;
+      transition: all 0.4s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .review-card.visible { opacity: 1; transform: translateY(0); }
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(168, 85, 247, 0.1);
+    }
+    .review-card .stars {
+      color: #f5a623;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.75rem;
+    }
+    .review-card .quote {
+      color: #1a1a2e;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .review-card .author {
+      font-weight: 600;
+      color: #1a1a2e;
+      font-size: 0.9rem;
+    }
+    .review-card .author span {
+      color: #5a4a70;
+      font-weight: 400;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">Galaxy A54</a>
+    <button class="mobile-toggle">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="gallery-hero">
+    <h1>Camera Gallery</h1>
+    <p>Real-world shots captured with the Galaxy A54 5G's versatile camera system.</p>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="daylight">Daylight</button>
+      <button class="filter-btn" data-filter="night">Night</button>
+      <button class="filter-btn" data-filter="portrait">Portrait</button>
+      <button class="filter-btn" data-filter="macro">Macro</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <a href="gallery/golden-sunrise.html" class="gallery-item" data-category="daylight">
+        <div class="thumb-wrap" style="background: linear-gradient(135deg, #fff9e6, #ffe0b2);">
+          <div class="bg-glow" style="background: #ffcc00;"></div>
+          <span class="icon">🌄</span>
+        </div>
+        <div class="body">
+          <h3>Golden Sunrise</h3>
+          <p>50MP f/1.8 — Exceptional dynamic range captures every warm tone in the sky.</p>
+          <span class="badge badge-daylight">Daylight</span>
+        </div>
+      </a>
+
+      <a href="gallery/downtown-lights.html" class="gallery-item" data-category="night">
+        <div class="thumb-wrap" style="background: linear-gradient(135deg, #0d1b2a, #1b2838);">
+          <div class="bg-glow" style="background: #4488ff;"></div>
+          <span class="icon">🌃</span>
+        </div>
+        <div class="body">
+          <h3>Downtown Lights</h3>
+          <p>Night mode — Clean highlights, minimal noise, and accurate color in low light.</p>
+          <span class="badge badge-night">Night</span>
+        </div>
+      </a>
+
+      <a href="gallery/natural-light-portrait.html" class="gallery-item" data-category="portrait">
+        <div class="thumb-wrap" style="background: linear-gradient(135deg, #fce4ec, #f8bbd0);">
+          <div class="bg-glow" style="background: #ff4080;"></div>
+          <span class="icon">🧑</span>
+        </div>
+        <div class="body">
+          <h3>Natural Light Portrait</h3>
+          <p>Portrait mode — Precise edge detection with smooth, natural bokeh.</p>
+          <span class="badge badge-portrait">Portrait</span>
+        </div>
+      </a>
+
+      <a href="gallery/morning-dew.html" class="gallery-item" data-category="macro">
+        <div class="thumb-wrap" style="background: linear-gradient(135deg, #e0f2f1, #b2dfdb);">
+          <div class="bg-glow" style="background: #26a69a;"></div>
+          <span class="icon">🌸</span>
+        </div>
+        <div class="body">
+          <h3>Morning Dew</h3>
+          <p>5MP macro — Incredible close-up detail with vibrant colors and sharp focus.</p>
+          <span class="badge badge-macro">Macro</span>
+        </div>
+      </a>
+
+      <a href="gallery/milky-way.html" class="gallery-item" data-category="night">
+        <div class="thumb-wrap" style="background: linear-gradient(135deg, #1a0a2e, #2d1b4e);">
+          <div class="bg-glow" style="background: #6622cc;"></div>
+          <span class="icon">🌌</span>
+        </div>
+        <div class="body">
+          <h3>Milky Way</h3>
+          <p>Pro mode — 30s long exposure captures the night sky with stunning clarity.</p>
+          <span class="badge badge-night">Night</span>
+        </div>
+      </a>
+
+      <a href="gallery/lush-greens.html" class="gallery-item" data-category="daylight">
+        <div class="thumb-wrap" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
+          <div class="bg-glow" style="background: #66bb6a;"></div>
+          <span class="icon">🌿</span>
+        </div>
+        <div class="body">
+          <h3>Lush Greens</h3>
+          <p>Scene Optimizer — AI-enhanced foliage with punchy greens and deep contrast.</p>
+          <span class="badge badge-daylight">Daylight</span>
+        </div>
+      </a>
+
+      <a href="gallery/cat-close-up.html" class="gallery-item" data-category="portrait">
+        <div class="thumb-wrap" style="background: linear-gradient(135deg, #fff3e0, #ffe0b2);">
+          <div class="bg-glow" style="background: #ff9800;"></div>
+          <span class="icon">🐱</span>
+        </div>
+        <div class="body">
+          <h3>Cat Close-Up</h3>
+          <p>Pet mode — Fur details perfectly separated from the background.</p>
+          <span class="badge badge-portrait">Portrait</span>
+        </div>
+      </a>
+
+      <a href="gallery/butterfly-wing.html" class="gallery-item" data-category="macro">
+        <div class="thumb-wrap" style="background: linear-gradient(135deg, #f3e5f5, #e1bee7);">
+          <div class="bg-glow" style="background: #ab47bc;"></div>
+          <span class="icon">🦋</span>
+        </div>
+        <div class="body">
+          <h3>Butterfly Wing</h3>
+          <p>Macro mode — Intricate scale patterns revealed with exceptional detail.</p>
+          <span class="badge badge-macro">Macro</span>
+        </div>
+      </a>
+
+      <a href="gallery/mountain-vista.html" class="gallery-item" data-category="daylight">
+        <div class="thumb-wrap" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb);">
+          <div class="bg-glow" style="background: #42a5f5;"></div>
+          <span class="icon">🏞️</span>
+        </div>
+        <div class="body">
+          <h3>Mountain Vista</h3>
+          <p>Ultrawide 12MP — Expansive landscape with minimal distortion edge-to-edge.</p>
+          <span class="badge badge-daylight">Daylight</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 style="text-align:center;font-size:2rem;margin-bottom:0.5rem;color:#1a1a2e;">What Users Say</h2>
+    <p style="text-align:center;color:#5a4a70;margin-bottom:0.5rem;">Real reviews from Galaxy A54 owners</p>
+    <div class="reviews-grid">
+      <div class="review-card visible">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"The 50MP camera blows my mind. Night mode shots look like they came from a $1000 flagship. Best mid-range phone I've ever owned."</p>
+        <p class="author">Alex Chen <span>— Tech Reviewer</span></p>
+      </div>
+      <div class="review-card visible">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Battery easily lasts two days with moderate use. The 120Hz AMOLED display is buttery smooth. Zero regrets upgrading to this."</p>
+        <p class="author">Maria Lopez <span>— Daily User</span></p>
+      </div>
+      <div class="review-card visible">
+        <div class="stars">★★★★☆</div>
+        <p class="quote">"Great all-rounder phone. Camera is solid, performance is snappy, and One UI is the most polished Android skin out there."</p>
+        <p class="author">James Kim <span>— Photographer</span></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Samsung Galaxy A54 5G — Animated Showcase
+  </footer>
+
+  <canvas id="particles"></canvas>
+  <div class="floating-shapes" id="shapes"></div>
+  <script src="script.js"></script>
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.gallery-item').forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.classList.remove('hidden');
+            item.style.animation = 'none';
+            void item.offsetHeight;
+            item.style.animation = '';
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

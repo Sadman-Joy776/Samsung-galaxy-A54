@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Galaxy A54 5G</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .pricing-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all 0.4s;
+      opacity: 0;
+      transform: translateY(50px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card.visible { opacity: 1; transform: translateY(0); }
+
+    .card { transition: all 0.4s; cursor: pointer; }
+    a.card { display: block; color: inherit; text-decoration: none; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(168, 85, 247, 0.12); }
+
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 45, 120, 0.3);
+      box-shadow: 0 20px 60px rgba(255, 45, 120, 0.1);
+    }
+
+    .pricing-card.featured {
+      border-color: rgba(255, 45, 120, 0.4);
+      background: rgba(255, 45, 120, 0.06);
+    }
+
+    .pricing-card.featured::before {
+      content: 'Popular';
+      position: absolute;
+      top: 1rem;
+      right: -2rem;
+      background: #ff2d78;
+      color: #fff;
+      padding: 0.2rem 2.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      transform: rotate(45deg);
+    }
+
+    .pricing-card .price {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin: 1rem 0;
+    }
+
+    .pricing-card .price span {
+      font-size: 1rem;
+      color: #5a4a70;
+      font-weight: 400;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      text-align: left;
+      margin: 1.5rem 0;
+    }
+
+    .pricing-card ul li {
+      color: #5a4a70;
+      padding: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pricing-card ul li::before {
+      content: '✓';
+      color: #00d4ff;
+      font-weight: 700;
+    }
+
+    .pricing-card .plan-btn {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff2d78, #a855f7);
+      color: #fff;
+      transition: all 0.3s;
+    }
+
+    .pricing-card .plan-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 45, 120, 0.3);
+    }
+
+    .pricing-card.outline .plan-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 45, 120, 0.4);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .step { text-align: center; padding: 2rem; opacity: 0; transform: translateY(30px); transition: all 0.4s; }
+    .step.visible { opacity: 1; transform: translateY(0); }
+
+    .step .step-num {
+      width: 50px; height: 50px; margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #ff2d78, #a855f7);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; font-weight: 700; color: #fff;
+    }
+
+    .step h4 { color: #1a1a2e; margin-bottom: 0.5rem; }
+    .step p { color: #5a4a70; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">Galaxy A54</a>
+    <button class="mobile-toggle">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Galaxy Services</h1>
+    <p>Premium features and services that come with your Galaxy A54 5G.</p>
+  </section>
+
+  <section class="section">
+    <div class="card-grid">
+      <a href="services/samsung-cloud.html" class="card">
+        <div class="icon">☁️</div>
+        <h3>Samsung Cloud</h3>
+        <p>Seamless backup and sync for your photos, contacts, and settings across all your Galaxy devices.</p>
+      </a>
+      <a href="services/samsung-knox.html" class="card">
+        <div class="icon">🔒</div>
+        <h3>Samsung Knox</h3>
+        <p>Defense-grade security built into the hardware, protecting your data from the chip up.</p>
+      </a>
+      <a href="services/game-booster.html" class="card">
+        <div class="icon">🎮</div>
+        <h3>Game Booster</h3>
+        <p>AI-powered gaming optimization that balances performance and battery for smooth gameplay.</p>
+      </a>
+      <a href="services/camera-assistant.html" class="card">
+        <div class="icon">📷</div>
+        <h3>Camera Assistant</h3>
+        <p>Advanced camera controls, scene optimizer, and pro-grade editing tools right in the Gallery.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 style="text-align:center;font-size:2rem;margin-bottom:0.5rem;color:#1a1a2e;">Galaxy AI</h2>
+    <p style="text-align:center;color:#5a4a70;margin-bottom:2rem;">Intelligent features that adapt to your life</p>
+    <div class="card-grid">
+      <a href="services/circle-to-search.html" class="card">
+        <div class="icon">📝</div>
+        <h3>Circle to Search</h3>
+        <p>Circle anything on your screen — a landmark, outfit, or text — and get instant search results without leaving your app. Powered by Google AI.</p>
+      </a>
+      <a href="services/ai-photo-assist.html" class="card">
+        <div class="icon">📷</div>
+        <h3>AI Photo Assist</h3>
+        <p>Edit photos like a pro with AI-powered tools: object eraser, shadow removal, reflection cancel, and generative fill that intelligently completes backgrounds.</p>
+      </a>
+      <a href="services/live-translate.html" class="card">
+        <div class="icon">🎙️</div>
+        <h3>Live Translate</h3>
+        <p>Real-time voice and text translation during phone calls and messages. Supports 13+ languages with on-device processing for privacy.</p>
+      </a>
+      <a href="services/samsung-notes-ai.html" class="card">
+        <div class="icon">✍️</div>
+        <h3>Samsung Notes AI</h3>
+        <p>Auto-format handwritten notes, generate meeting summaries, and get smart formatting suggestions. AI converts scribbles into clean digital text.</p>
+      </a>
+      <a href="services/ai-video-assist.html" class="card">
+        <div class="icon">🎥</div>
+        <h3>AI Video Assist</h3>
+        <p>Instant slow-motion, upscaling for old videos, and intelligent stabilization. AI analyzes each frame to deliver smooth, cinematic results.</p>
+      </a>
+      <a href="services/wallpaper-ai.html" class="card">
+        <div class="icon">🖼️</div>
+        <h3>Wallpaper AI</h3>
+        <p>Generate unique wallpapers from text prompts. Describe a scene or mood and AI creates a custom wallpaper that matches your style.</p>
+      </a>
+      <a href="services/browsing-assist.html" class="card">
+        <div class="icon">🌐</div>
+        <h3>Browsing Assist</h3>
+        <p>AI-powered article summaries in Samsung Internet. Get key points from long articles at a glance, with full-page translation support.</p>
+      </a>
+      <a href="services/adaptive-sound.html" class="card">
+        <div class="icon">🔊</div>
+        <h3>Adaptive Sound</h3>
+        <p>AI analyzes your environment and adjusts audio settings in real time. Automatically optimizes for calls, music, or noisy surroundings.</p>
+      </a>
+      <a href="services/generative-ai.html" class="card">
+        <div class="icon">🧠</div>
+        <h3>Generative AI</h3>
+        <p>Create, edit, and enhance content with on-device generative AI — fill, move, and style your photos with intelligent processing powered by the Exynos NPU.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 style="text-align:center;font-size:2rem;margin-bottom:0.5rem;color:#1a1a2e;">One UI</h2>
+    <p style="text-align:center;color:#5a4a70;margin-bottom:2rem;">A clean, intuitive interface designed around you</p>
+    <div class="card-grid">
+      <a href="services/material-you.html" class="card">
+        <div class="icon">🎨</div>
+        <h3>Material You</h3>
+        <p>Dynamic color theming that adapts to your wallpaper, giving your phone a personalized look across the entire interface.</p>
+      </a>
+      <a href="services/one-hand-mode.html" class="card">
+        <div class="icon">📱</div>
+        <h3>One-Hand Mode</h3>
+        <p>Reach the top of the screen with ease. Swipe down on the home screen or enable gesture hints for effortless navigation.</p>
+      </a>
+      <a href="services/link-to-windows.html" class="card">
+        <div class="icon">🔗</div>
+        <h3>Link to Windows</h3>
+        <p>Seamlessly connect your Galaxy A54 to your PC — answer calls, check notifications, and drag files between devices.</p>
+      </a>
+      <a href="services/good-lock.html" class="card">
+        <div class="icon">🧩</div>
+        <h3>Good Lock</h3>
+        <p>Unlock advanced customization with Good Lock modules — tweak the lock screen, quick panel, navigation bar, and more.</p>
+      </a>
+      <a href="services/edge-panel.html" class="card">
+        <div class="icon">📋</div>
+        <h3>Edge Panel</h3>
+        <p>Quick access to your favorite apps, tools, and contacts with a simple swipe from the edge of the screen.</p>
+      </a>
+      <a href="services/privacy-dashboard.html" class="card">
+        <div class="icon">🛡️</div>
+        <h3>Privacy Dashboard</h3>
+        <p>See which apps are accessing your camera, microphone, and location. Control permissions with a single tap.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 style="text-align:center;font-size:2rem;margin-bottom:0.5rem;color:#1a1a2e;">Software Updates</h2>
+    <p style="text-align:center;color:#5a4a70;margin-bottom:1rem;">Stay up to date with the latest features and security</p>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Major OS Upgrades</h4>
+        <p>The Galaxy A54 5G is guaranteed <strong>4 generations</strong> of Android OS upgrades, taking you from Android 13 through to Android 17 and beyond.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h4>Years of Security</h4>
+        <p>Enjoy <strong>5 years</strong> of monthly security patches, keeping your device protected against the latest threats and vulnerabilities.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">⚡</div>
+        <h4>One UI Updates</h4>
+        <p>Each major Android upgrade brings a new version of One UI with fresh features, improved performance, and refined design.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">📡</div>
+        <h4>Seamless Delivery</h4>
+        <p>Updates are delivered over-the-air (OTA) directly to your device. Just head to Settings &gt; Software Update to check.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Samsung Galaxy A54 5G — Animated Showcase
+  </footer>
+
+  <canvas id="particles"></canvas>
+  <div class="floating-shapes" id="shapes"></div>
+  <script src="script.js"></script>
+</body>
+</html>
